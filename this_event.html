@@ -1,0 +1,27 @@
+<button id="btn">Click Me</button>
+
+
+<button class="item">Item 1</button>
+<button class="item">Item 2</button>
+<button class="item">Item 3</button>
+
+<script>
+    'use strict';
+
+    const button = document.getElementById('btn');
+
+    button.addEventListener('click', function () {
+        console.log(this);            // Logs the DOM element (the button itself)
+        this.style.background = 'red'; // Works because `this` === button
+    });
+
+    document.querySelectorAll('.item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            console.log('current button:', this);
+            console.log('Clicked:', this.textContent);
+            this.style.fontSize = '20px';
+        });
+    });
+
+    // console.log(this);
+</script>
